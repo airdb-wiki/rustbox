@@ -22,7 +22,7 @@
     "@astrojs/starlight": "^0.37.6",
     "@lunariajs/core": "^0.1.1",
     "@types/culori": "^4.0.1",
-    "astro": "^5.18.2",
+    "astro": "^7.4.14",
     "astro-expressive-code": "^0.41.2",
     "culori": "^4.0.2",
     "glob": "^14.0.6",
