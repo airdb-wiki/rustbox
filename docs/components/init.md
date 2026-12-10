@@ -73,6 +73,8 @@ stateDiagram-v2
 
 `halt` / `poweroff` / `reboot` 支持 `-f`（强制直接触发内核 `reboot(2)`）、`-n`（跳过 `sync()`）、`-d <secs>`（延迟执行），并支持通过 `RUSTBOX_INIT_PID` 在本地非 PID 1 环境下向指定 `init` 进程发信号。
 
+> **非 `init` 容器环境友好提示**：在 Linux 下不带 `-f` 执行 `reboot`/`poweroff`/`halt` 时，若 `/proc/1/comm` 不是 `init` / `rustbox` / `linuxrc` / `systemd`（例如 Fly.io 的 `/fly/init` 或以 `/bin/bash` 启动的容器），会明确提示 PID 1 可能忽略 `SIGTERM`，并给出 `reboot -f` / `poweroff -f` 或停止主进程的建议。
+
 ## 在容器与本地运行
 
 ```bash

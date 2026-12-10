@@ -1,6 +1,6 @@
 {
-  "title": "RustBox Docs",
-  "description": "安全、稳定、可定制的纯 Rust 单二进制用户态底座 — 面向 AI Agent 沙箱、云端代码执行与极简容器镜像",
+  "title": "Airdb® - RustBox",
+  "description": "安全、稳定、可定制的纯 Rust 单二进制用户态底座 — 139 个内置工具、64 MB 内存可运行、OpenPGP 验签 APT 与容器原生 systemctl",
   "base": "/rustbox/",
   "github": "https://github.com/airdb/rustbox",
   "lang": "zh-CN",
@@ -12,7 +12,8 @@
       "items": [
         { "label": "项目定位与生态全景", "link": "/" },
         { "label": "快速上手与 Docker 体验", "slug": "overview/quickstart" },
-        { "label": "架构决策与演进路线", "slug": "overview/roadmap" }
+        { "label": "架构决策与演进路线", "slug": "overview/roadmap" },
+        { "label": "独立 Linux OS（VM 与 IoT 规划）", "slug": "overview/vm-and-iot" }
       ]
     },
     {
@@ -26,7 +27,7 @@
     {
       "label": "核心子系统",
       "items": [
-        { "label": "Coreutils 与文本工具", "slug": "components/coreutils-and-text" },
+        { "label": "Coreutils、归档与系统工具", "slug": "components/coreutils-and-text" },
         { "label": "嵌入式 Shell (brush)", "slug": "components/shell" },
         { "label": "PID 1 初始化与电源管理", "slug": "components/init" },
         { "label": "容器原生服务管理 (systemctl)", "slug": "components/systemctl" },
@@ -36,7 +37,7 @@
     {
       "label": "核心流程与实践",
       "items": [
-        { "label": "按需装包与维护脚本链路", "slug": "flows/command-not-found" },
+        { "label": "按需装包、OOM 诊断与维护脚本", "slug": "flows/command-not-found" },
         { "label": "AI Agent 沙箱与排障实战", "slug": "flows/sandbox-and-debug" }
       ]
     },

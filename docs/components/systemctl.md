@@ -45,6 +45,7 @@ flowchart LR
 - **静默跳过缺失的 `-` 前缀辅助命令**：例如 Debian `nginx.service` 中的 `ExecStop=-/sbin/start-stop-daemon ...`，若容器未安装 `start-stop-daemon`，`systemctl stop` 会静默跳过该可选命令，直接向主进程发送 `SIGTERM`，不输出多余 `command not found` 报错。
 - **不误触 SysV `/etc/init.d` 脚本**：只要存在对应的 `.service` 单元，`stop` 与 `reload` 绝不回退执行 `/etc/init.d/<name>`（避免触发缺失 `/lib/init/vars.sh` 与 `/lib/lsb/init-functions` 的脚本报错）。
 - **`$MAINPID` 环境变量注入**：执行 `ExecReload` 与 `ExecStop` 时自动注入 `MAINPID`，原生兼容 `/bin/kill -HUP $MAINPID` 写法。
+- **显式 OOM（`SIGKILL` / `137`）诊断**：`ExecStartPre`、`ExecReload`、`ExecStop` 等钩子命令若被内核 OOM Killer 终止，明确检查 `/sys/fs/cgroup/memory.events` 并向 `stderr` 输出 OOM 报错。
 
 ## `systemctl status` 输出示例
 
